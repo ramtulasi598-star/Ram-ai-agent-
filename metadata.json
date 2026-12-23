@@ -1,0 +1,6 @@
+{
+  "name": "RAM — Reasoning, Analysis & Mind",
+  "description": "A personal AI thinking partner, scientific mentor, startup advisor, coding guide, and research assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

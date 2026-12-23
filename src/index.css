@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --ram-bg: #F6F8FC;
+    --ram-surface: #FFFFFF;
+    --ram-surface-elevated: #EDF1F8;
+    --ram-border: rgba(15, 23, 42, 0.09);
+    --ram-text: #0F172A;
+    --ram-muted: #52607A;
+    --ram-accent-blue: #2563EB;
+    --ram-accent-violet: #7C3AED;
+  }
+
+  .dark {
+    --ram-bg: #060B18;
+    --ram-surface: #0D1528;
+    --ram-surface-elevated: #131E38;
+    --ram-border: rgba(148, 163, 214, 0.14);
+    --ram-text: #EEF2FF;
+    --ram-muted: #93A4C7;
+    --ram-accent-blue: #4F9DFF;
+    --ram-accent-violet: #8B5CF6;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--ram-bg);
+    color: var(--ram-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* RAM Futuristic Orb Animations (compositor-only) */
+@keyframes ramOrbSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ramOrbSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ramOrbBreathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.ram-orb-spin {
+  animation: ramOrbSpinSlow 14s linear infinite;
+}
+
+.ram-orb-spin-fast {
+  animation: ramOrbSpinSlow 4.5s linear infinite;
+}
+
+.ram-orb-spin-reverse {
+  animation: ramOrbSpinReverse 18s linear infinite;
+}
+
+.ram-orb-breathe {
+  animation: ramOrbBreathe 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ram-orb-spin,
+  .ram-orb-spin-fast,
+  .ram-orb-spin-reverse,
+  .ram-orb-breathe {
+    animation: none;
+  }
+}
+
+/* Calm editorial prose rules for RAM Markdown responses */
+.ram-prose {
+  font-size: 0.96875rem;
+  line-height: 1.72;
+  max-width: 72ch;
+}
+
+.ram-prose > * + * {
+  margin-top: 0.9rem;
+}
+
+.ram-prose h1 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ram-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.ram-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.ram-prose ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+}
+
+.ram-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+}
+
+.ram-prose li + li {
+  margin-top: 0.3rem;
+}
+
+.ram-prose pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background-color: #0B1224;
+  color: #E6ECFF;
+  border: 1px solid rgba(148, 163, 214, 0.14);
+}
+
+.ram-prose :not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.dark .ram-prose :not(pre) > code {
+  background-color: rgba(79, 157, 255, 0.14);
+  color: #BFDBFE;
+}
+
+.ram-prose blockquote {
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background-color: rgba(37, 99, 235, 0.05);
+  color: #334155;
+}
+
+.dark .ram-prose blockquote {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: #CBD5F5;
+}
+
+.ram-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+}
+
+.ram-prose th,
+.ram-prose td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+}
+
+.ram-prose th {
+  font-weight: 600;
+}
+
+.ram-prose a {
+  color: #2563EB;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .ram-prose a {
+  color: #7DB8FF;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 157, 255, 0.48);
+}
